@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isaac-visual-servo-docking"
+version = "0.1.0"
+description = "Isaac Sim visual-servo docking demo where a learned image model drives a JetBot action loop."
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26",
+  "pillow>=10",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch==2.11.0",
+]
+dev = [
+  "pytest>=8",
+  "ruff>=0.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
